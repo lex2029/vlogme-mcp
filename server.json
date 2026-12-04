@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.vlogme/vlogme",
+  "title": "VlogMe: Talking Photos",
+  "description": "Make a photo talk, sing, dance or move. Join clips into vlog episodes. Every job is quoted first.",
+  "version": "1.0.0",
+  "websiteUrl": "https://vlogme.ai/docs/mcp?utm_source=mcp_registry&utm_medium=agent_directory",
+  "icons": [
+    {
+      "src": "https://vlogme.ai/brand/vlogme-icon-256.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://vlogme.ai/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/lex2029/vlogme-mcp",
+    "source": "github"
+  }
+}
