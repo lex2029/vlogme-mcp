@@ -63,7 +63,7 @@ codex mcp login vlogme --scopes read,write
 1. The assistant asks for a quote. A quote charges nothing.
 2. It shows you the credits and waits.
 3. The job can start only at the quoted price. Repeating the same request does not charge twice.
-4. A failed job ends without a result; read `error_message`.
+4. A failed job returns its credits.
 
 Credits and plans are on the [pricing page](https://vlogme.ai/pricing?utm_source=github&utm_medium=agent_directory&utm_campaign=vlogme_mcp). A key or an assistant cannot buy them.
 

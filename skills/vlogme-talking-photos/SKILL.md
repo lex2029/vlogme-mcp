@@ -59,7 +59,7 @@ Read `vlogme_get_catalog` for the current schemas. Use these shapes:
 
 1. `vlogme_wait_job` waits up to 30 seconds. Call it again while the answer has `retry_after_s`.
 2. `succeeded`: call `vlogme_get_asset` with `asset_id` set to `result_asset_id`. Save the file from `download_url` with `curl -OJ`, or give the user the link and say that it lasts 15 minutes by default.
-3. `failed`: the job ended without a result. Tell the user `error_message` and what to change; do not start again on your own.
+3. `failed`: the job returns eligible credits automatically. Tell the user `error_message` and what to change; do not start again on your own.
 4. `needs_review`: the result is being checked and the credits stay reserved. Do not start the job again; read its status later. `partial`: inspect the existing job and any available result, report the partial outcome, and do not replay it as a new start.
 
 ## Episodes with the same host
