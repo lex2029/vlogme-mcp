@@ -160,8 +160,8 @@ async function waitFor(jobId) {
     const status = job.status;
     if (status === "succeeded") { validId(job.result_asset_id); return job; }
     if (status === "needs_review") throw new ExampleError(`Job needs review; credits stay reserved. Resume ${jobId} later; do not start it again.`);
-    if (status === "failed") throw new ExampleError(`Job failed (${safeCode(job.error_code)}); eligible credits are returned. Review before any new job.`);
-    if (status === "partial") throw new ExampleError(`Job ended partial; some results may be available and eligible missing-part credits returned. Read job ${jobId}; do not start it again.`);
+    if (status === "failed") throw new ExampleError(`Job failed (${safeCode(job.error_code)}). Review before any new job.`);
+    if (status === "partial") throw new ExampleError(`Job ended partial; some results may be available. Read job ${jobId}; do not start it again.`);
     if (!["queued", "running", "waiting_provider"].includes(status)) throw new ExampleError(`Unexpected job state. Resume ${jobId} later; do not start it again.`);
     await sleep(retryDelay(null, job, 2) * 1000);
   }

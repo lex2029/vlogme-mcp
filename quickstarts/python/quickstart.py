@@ -187,9 +187,9 @@ def wait_for(job_id):
         if status == "needs_review":
             raise ExampleError(f"Job needs review; credits stay reserved. Resume {job_id} later; do not start it again.")
         if status == "failed":
-            raise ExampleError(f"Job failed ({safe_code(job.get('error_code'))}); eligible credits are returned. Review before any new job.")
+            raise ExampleError(f"Job failed ({safe_code(job.get('error_code'))}). Review before any new job.")
         if status == "partial":
-            raise ExampleError(f"Job ended partial; some results may be available and eligible missing-part credits returned. Read job {job_id}; do not start it again.")
+            raise ExampleError(f"Job ended partial; some results may be available. Read job {job_id}; do not start it again.")
         if status not in ("queued", "running", "waiting_provider"):
             raise ExampleError(f"Unexpected job state. Resume {job_id} later; do not start it again.")
         delay = retry_delay(None, job, 2)
